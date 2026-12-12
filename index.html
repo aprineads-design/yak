@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=7fb5fb61-ab4e-4ed6-a5de-f6db2a1bcfb1
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=7fb5fb61-ab4e-4ed6-a5de-f6db2a1bcfb1
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=62924c1d-76a9-4869-922e-88cd514966d7
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yakk | Project</title>
+
+    <!-- IKON WEBSITE -->
+    <link rel="icon" href="https://files.catbox.moe/oauxzz.png">
+    <link rel="shortcut icon" href="https://files.catbox.moe/oauxzz.png">
+
+    <!-- reCAPTCHA DIMUAT DULU -->
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            min-height: 100%;
+            transition: background-color .35s ease, color .25s ease;
+        }
+
+        /* LAYAR VERIFIKASI */
+        #layarRecaptcha {
+            position: fixed;
+            inset: 0;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+            padding: 20px;
+        }
+
+        .dark #layarRecaptcha {
+            background: #0f172a;
+        }
+
+        #layarRecaptcha.sembunyi {
+            display: none !important;
+        }
+
+        .kotakRecaptcha {
+            background: #ffffff;
+            padding: 28px 24px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.12);
+            text-align: center;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .dark .kotakRecaptcha {
+            background: #1e293b;
+            border-color: #334155;
+            box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.45);
+        }
+
+        .recaptcha-badge {
+            width: 44px;
+            height: 44px;
+            margin: 0 auto 14px;
+            border-radius: 12px;
+            background: rgba(99, 102, 241, 0.1);
+            color: #4f46e5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .dark .recaptcha-badge {
+            background: rgba(99, 102, 241, 0.18);
+            color: #818cf8;
+        }
+
+        .kotakRecaptcha h2 {
+            color: #0f172a;
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .dark .kotakRecaptcha h2 {
+            color: #f8fafc;
+        }
+
+        .kotakRecaptcha p {
+            color: #64748b;
+            font-size: 0.875rem;
+            margin-bottom: 18px;
+        }
+
+        .dark .kotakRecaptcha p {
+            color: #94a3b8;
+        }
+
+        .g-recaptcha {
+            display: flex;
+            justify-content: center;
+            transform: scale(0.92);
+            transform-origin: center center;
+        }
+
+        /* ISI WEBSITE */
+        #isiWebsite {
+            display: none;
+        }
+
+        #isiWebsite.tampil {
+            display: block;
+        }
+
+        /* Hapus panah bawaan di select */
+        #daftarLagu {
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+        }
+
+        /* LOADING SETELAH VERIFIKASI */
+        #layarLoading {
+            position: fixed;
+            inset: 0;
+            z-index: 99998;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 14px;
+            padding: 24px;
+            background: #f8fafc;
+            color: #0f172a;
+            opacity: 0;
+            transition: opacity .3s ease;
+        }
+
+        .dark #layarLoading {
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        #layarLoading.aktif {
+            display: flex;
+        }
+
+        #layarLoading.muncul {
+            opacity: 1;
+        }
+
+        .loading-logo {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #e2e8f0;
+            box-shadow: 0 8px 24px rgba(15, 23, 42, .08);
+            animation: logoPulse 1.4s ease-in-out infinite;
+        }
+
+        .dark .loading-logo {
+            border-color: #334155;
+        }
+
+        .loading-track {
+            width: min(200px, 70vw);
+            height: 4px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: #e2e8f0;
+            margin-top: 4px;
+        }
+
+        .dark .loading-track {
+            background: #1e293b;
+        }
+
+        .loading-track::after {
+            content: '';
+            display: block;
+            width: 40%;
+            height: 100%;
+            border-radius: inherit;
+            background: #6366f1;
+            animation: loadingBar 1.2s ease-in-out infinite;
+        }
+
+        @keyframes loadingBar {
+            0% {
+                transform: translateX(-110%);
+            }
+
+            100% {
+                transform: translateX(260%);
+            }
+        }
+
+        @keyframes logoPulse {
+            50% {
+                transform: scale(1.04);
+            }
+        }
+
+        /* MUNCUL SAAT MASUK VIEWPORT */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity .45s ease, transform .45s cubic-bezier(.2, .7, .2, 1);
+            will-change: opacity, transform;
+        }
+
+        .scroll-reveal.reveal-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ANIMASI TEKS */
+        .text-animated {
+            animation: textRise 550ms cubic-bezier(.2, .7, .2, 1) both;
+        }
+
+        .text-animated-delay {
+            animation-delay: 120ms;
+        }
+
+        @keyframes textRise {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* TRANSISI SAAT PINDAH HALAMAN */
+        #pageTransition {
+            position: fixed;
+            inset: 0;
+            z-index: 100000;
+            pointer-events: none;
+            opacity: 0;
+            background: #0f172a;
+            transition: opacity 320ms ease;
+        }
+
+        #pageTransition.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .scroll-reveal,
+            #layarLoading,
+            .loading-logo,
+            .loading-track::after,
+            .text-animated {
+                animation: none !important;
+                transition: none !important;
+            }
+
+            .scroll-reveal {
+                opacity: 1;
+                transform: none;
+            }
+
+            #pageTransition {
+                transition-duration: 1ms;
+            }
+        }
+
+        /* ROUTE VIEW + BACK BUTTON */
+        #generatorView {
+            position: fixed;
+            inset: 0;
+            z-index: 9990;
+            display: none;
+            flex-direction: column;
+            background: #f8fafc;
+            opacity: 0;
+            transition: opacity .24s ease;
+        }
+
+        #generatorView.active {
+            display: flex;
+        }
+
+        #generatorView.visible {
+            opacity: 1;
+        }
+
+        .dark #generatorView {
+            background: #0f172a;
+        }
+
+        .generator-topbar {
+            height: 56px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 16px;
+            background: #ffffff;
+            color: #0f172a;
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 2;
+        }
+
+        .dark .generator-topbar {
+            background: #0f172a;
+            color: #f8fafc;
+            border-bottom-color: #1e293b;
+        }
+
+        #backToMenu {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            height: 36px;
+            padding: 0 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: background-color .15s ease, border-color .15s ease;
+        }
+
+        #backToMenu:hover {
+            background: #f1f5f9;
+            border-color: #cbd5e1;
+        }
+
+        .dark #backToMenu {
+            border-color: #334155;
+            background: #1e293b;
+            color: #e2e8f0;
+        }
+
+        .dark #backToMenu:hover {
+            background: #334155;
+        }
+
+        #generatorTitle {
+            font-size: 14px;
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            min-width: 0;
+        }
+
+        #generatorFrame {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            border: 0;
+            background: #ffffff;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #generatorView {
+                transition: none;
+            }
+        }
+    </style>
+
+    <!-- PWA -->
+    <link rel="manifest"
+        href="data:application/json;base64,ewogICJuYW1lIjogIllhY2sgfCBQcm9qZWN0IiwKICAic2hvcnRfbmFtZSI6ICJZYWtiIFByb2plY3QiLAogICJkZXNjcmlwdGlvbiI6ICJ3ZWJzaXRlIGJlc2FnaWkgZ2VuZXJhdG9yIGRhbiBnYW1lcyBidWF0YW4gWWFrayIsCiAgInN0YXJ0X3VybCI6ICIvIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjRkZGRkZGIiwKICAidGhlbWVfY29sb3IiOiAiIzYzNjZGMiIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImh0dHBzOi8vZmlsZXMuY2F0Ym94Lm1vZS9vYXV4enoucG5nIiwKICAgICAgInNpemVzIjogIjE5MngxOTIiLAogICAgICAidHlwZSI6ICJpbWFnZS9wbmcKICAgIH0KICBdCn0=">
+    <meta name="theme-color" content="#6366F1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Yakk Project">
+    <link rel="apple-touch-icon" href="https://files.catbox.moe/oauxzz.png">
+    <meta name="description" content="Di Website Ini Ada Beberapa Generator Dan Juga Games Buatan Yakk">
+
+    <!-- CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        utama: '#6366F1',
+                        gelap: '#0F172A',
+                        terang: '#F8FAFC'
+                    },
+                    fontFamily: { sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .icon-img {
+                width: 42px;
+                height: 42px;
+                border-radius: 10px;
+                object-fit: cover;
+                flex-shrink: 0;
+            }
+        }
+    </style>
+
+    <!-- FUNGSI VERIFIKASI GLOBAL -->
+    <script>
+        window.__yakkVerified = false;
+        window.berhasilRecaptcha = function (token) {
+            if (window.__yakkVerified) return;
+            window.__yakkVerified = true;
+
+            const layarVerifikasi = document.getElementById('layarRecaptcha');
+            const layarLoading = document.getElementById('layarLoading');
+            const isiWebsite = document.getElementById('isiWebsite');
+
+            if (layarVerifikasi) layarVerifikasi.classList.add('sembunyi');
+            if (layarLoading) {
+                layarLoading.classList.add('aktif');
+                requestAnimationFrame(() => layarLoading.classList.add('muncul'));
+            }
+
+            const tampilkanIsi = () => {
+                if (isiWebsite) isiWebsite.classList.add('tampil');
+                window.scrollTo(0, 0);
+                requestAnimationFrame(() => {
+                    document.querySelectorAll('#isiWebsite .scroll-reveal').forEach((el) => {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top < window.innerHeight && rect.bottom > 0) {
+                            el.classList.add('reveal-active');
+                        }
+                    });
+                });
+            };
+
+            setTimeout(() => {
+                if (layarLoading) layarLoading.classList.remove('muncul');
+                setTimeout(() => {
+                    if (layarLoading) layarLoading.classList.remove('aktif');
+                    tampilkanIsi();
+                }, 300);
+            }, 1400);
+        };
+        window.kadaluarsaRecaptcha = function () { };
+        window.gagalRecaptcha = function () {
+            const btnFallback = document.getElementById('lewatiRecaptcha');
+            if (btnFallback) {
+                btnFallback.classList.remove('hidden');
+                btnFallback.classList.add('inline-flex');
+            }
+        };
+    </script>
+
+    <style id="yakk-theme-animation">
+        #tombolTema i {
+            transition: transform .35s ease, opacity .25s ease;
+        }
+
+        #tombolTema.theme-spin i {
+            transform: rotate(180deg);
+        }
+
+        #menuTema {
+            transform-origin: top right;
+        }
+
+        #menuTema:not(.hidden) {
+            animation: yakkThemeMenuIn .18s ease both;
+        }
+
+        @keyframes yakkThemeMenuIn {
+            from {
+                opacity: 0;
+                transform: translateY(-6px) scale(.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            #menuTema,
+            #tombolTema i {
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="bg-terang text-slate-900 dark:bg-gelap dark:text-slate-100 min-h-screen font-sans antialiased">
+    <div id="pageTransition" aria-hidden="true"></div>
+
+    <!-- LAYAR VERIFIKASI -->
+    <div id="layarRecaptcha">
+        <div class="kotakRecaptcha">
+            <div class="recaptcha-badge" aria-hidden="true">
+                <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h2>Verifikasi Sebelum Masuk</h2>
+            <p>Selesaikan verifikasi di bawah untuk membuka halaman.</p>
+            <div class="g-recaptcha" data-sitekey="6Len7UQuAAAAAFwC2wDOFJbb8Ju9C6KoDipMl_-q"
+                data-callback="berhasilRecaptcha" data-expired-callback="kadaluarsaRecaptcha"
+                data-error-callback="gagalRecaptcha" data-size="normal"></div>
+            <button id="lewatiRecaptcha" type="button" onclick="window.berhasilRecaptcha('fallback')"
+                class="hidden mt-4 w-full h-10 px-4 rounded-xl bg-utama text-white font-semibold text-sm hover:bg-indigo-600 transition-colors cursor-pointer items-center justify-center gap-2">
+                <span>Lanjutkan ke Website</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- LOADING SETELAH VERIFIKASI -->
+    <div id="layarLoading" aria-live="polite" aria-label="Memuat Yakk Project">
+        <img class="loading-logo" src="https://files.catbox.moe/oauxzz.png" alt="Yakk Project">
+        <h2 class="text-xl font-bold tracking-tight">Yakk | Project</h2>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Menyiapkan halaman...</p>
+        <div class="loading-track" aria-hidden="true"></div>
+    </div>
+
+    <!-- ISI WEBSITE -->
+    <div id="isiWebsite">
+        <div id="generatorView" aria-hidden="true">
+            <header class="generator-topbar">
+                <button id="backToMenu" type="button">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                    <span>Kembali</span>
+                </button>
+                <span id="generatorTitle">Generator</span>
+            </header>
+            <iframe id="generatorFrame" title="Generator Yakk" loading="eager"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allow="clipboard-read; clipboard-write; fullscreen; autoplay" allowfullscreen></iframe>
+        </div>
+
+        <main class="container mx-auto px-4 sm:px-6 pt-5 pb-12 max-w-3xl">
+
+            <!-- TOP BAR & TOMBOL GANTI TEMA -->
+            <div class="flex items-center justify-between mb-6">
+                <div class="inline-flex items-center gap-2.5 text-sm font-semibold text-slate-700 dark:text-slate-200">
+                    <img src="https://files.catbox.moe/oauxzz.png" alt=""
+                        class="w-7 h-7 rounded-lg object-cover border border-slate-200 dark:border-slate-700">
+                    <span>Yakk Project</span>
+                </div>
+
+                <div class="relative">
+                    <button id="tombolTema" type="button" aria-label="Ganti tema"
+                        class="w-10 h-10 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm rounded-xl flex items-center justify-center text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700/70 transition-colors cursor-pointer">
+                        <i class="fa-solid fa-sun dark:hidden text-amber-500 text-sm"></i>
+                        <i class="fa-solid fa-moon hidden dark:inline text-indigo-400 text-sm"></i>
+                    </button>
+                    <div id="menuTema"
+                        class="hidden absolute right-0 mt-2 w-44 p-1.5 bg-white dark:bg-slate-800 rounded-xl shadow-lg z-50 border border-slate-200 dark:border-slate-700">
+                        <button id="temaTerang" type="button"
+                            class="w-full h-9 text-left px-3 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 flex items-center gap-2.5 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-sun w-4 text-center text-amber-500"></i>
+                            <span>Tema Terang</span>
+                        </button>
+                        <button id="temaGelap" type="button"
+                            class="w-full h-9 text-left px-3 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 flex items-center gap-2.5 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-moon w-4 text-center text-indigo-400"></i>
+                            <span>Tema Gelap</span>
+                        </button>
+                        <button id="temaSistem" type="button"
+                            class="w-full h-9 text-left px-3 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700/70 flex items-center gap-2.5 transition-colors cursor-pointer">
+                            <i class="fa-solid fa-desktop w-4 text-center text-slate-400"></i>
+                            <span>Ikuti Sistem</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFIL / HERO -->
+            <section class="reveal-target text-center pt-2 pb-8">
+                <img src="https://files.catbox.moe/oauxzz.png" alt="Foto Profil Yakk"
+                    class="w-28 h-28 sm:w-32 sm:h-32 rounded-full object-cover border-2 border-white dark:border-slate-800 ring-2 ring-indigo-500/25 mx-auto mb-5 shadow-md">
+
+                <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
+                    Yakk | Project
+                </h1>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base max-w-md mx-auto mb-6">
+                    Kumpulan generator web, utilitas, dan mini games buatan Yakk.
+                </p>
+
+                <div class="flex items-center justify-center gap-3">
+                    <a href="https://wa.me/6285782158350" aria-label="WhatsApp"
+                        class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm inline-flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-300 dark:hover:border-emerald-500/50 hover:-translate-y-0.5 transition-all text-lg">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.tiktok.com/@manusiafavmu?_r=1&_t=ZS-96NngYibPDp" aria-label="TikTok"
+                        class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm inline-flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-400 dark:hover:border-slate-500 hover:-translate-y-0.5 transition-all text-lg">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="https://www.instagram.com/arya_a981?igsh=MWJibGtvdWFwMjM1NA==" aria-label="Instagram"
+                        class="w-10 h-10 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm inline-flex items-center justify-center text-slate-600 dark:text-slate-300 hover:text-pink-600 dark:hover:text-pink-400 hover:border-pink-300 dark:hover:border-pink-500/50 hover:-translate-y-0.5 transition-all text-lg">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- PEMUTAR LAGU -->
+            <section
+                class="reveal-target mb-10 p-5 bg-white dark:bg-slate-800/90 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-700/80">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+                    <h3 class="text-base font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+                        <span
+                            class="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 inline-flex items-center justify-center text-xs">
+                            <i class="fa-solid fa-headphones"></i>
+                        </span>
+                        <span>Pemutar Lagu</span>
+                    </h3>
+                    <span id="judulLagu"
+                        class="text-xs font-medium text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-500/10 px-2.5 py-1 rounded-full truncate max-w-full">
+                        Sedang Diputar: Nina - .Feast
+                    </span>
+                </div>
+
+                <div class="relative mb-3.5">
+                    <i
+                        class="fa-solid fa-music absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                    <select id="daftarLagu"
+                        class="w-full h-11 pl-9 pr-10 rounded-xl border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900/60 text-sm font-medium text-slate-800 dark:text-slate-100 outline-none focus:border-indigo-500 cursor-pointer transition-colors">
+                        <option value="https://files.catbox.moe/j9gujh.mp3" data-judul="Nina - .Feast">Nina - .Feast
+                        </option>
+                        <option value="https://files.catbox.moe/jjdjjl.mp3"
+                            data-judul="Bergema Sampai Selamanya - Nadhif">Bergema Sampai Selamanya - Nadhif B.
+                        </option>
+                        <option value="https://files.catbox.moe/z0tehx.mp3" data-judul="Mata Air - Hindia">Mata Air -
+                            Hindia</option>
+                        <option value="https://lagu-yakk.edgeone.dev/"
+                            data-judul="I'd like to watch you sleeping- Sal Priadi">I'd like to watch you sleeping -
+                            Sal Priadi</option>
+                    </select>
+                    <i
+                        class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                </div>
+
+                <audio id="pemutarLagu" controls preload="auto" class="w-full h-11 rounded-lg outline-none">
+                    <source id="sumberLagu" src="https://files.catbox.moe/j9gujh.mp3" type="audio/mpeg">
+                    Browser kamu tidak mendukung pemutar audio.
+                </audio>
+
+                <p class="text-xs text-slate-500 dark:text-slate-400 mt-3 flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-circle-check text-emerald-500"></i>
+                    <span>Pilih lagu dari daftar di atas • Tanpa batasan • Tidak perlu login</span>
+                </p>
+            </section>
+
+            <!-- DAFTAR PROJECT: DUKUNGAN & UTILITAS -->
+            <section class="mb-9">
+                <div class="reveal-target flex items-center justify-between mb-3.5 px-0.5">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                        <i class="fa-solid fa-toolbox text-indigo-500"></i>
+                        <span>Utilitas &amp; Dukungan</span>
+                    </h2>
+                    <span class="text-xs font-medium text-slate-400 dark:text-slate-500">8 item</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <a href="https://sociabuzz.com/yakk160513/tribe"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://ugc.production.linktr.ee/842dafa2-31af-4a3e-8ddb-641680757fea_1000603717.jpeg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Sociabuzz">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Support Melalui Sociabuzz</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://bypass-by-yakk.edgeone.dev/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://cdn.phototourl.com/anon/2026-11-28-690265bb-3ca2-4f06-8c4c-b98acf3adb18.png"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="SafeBypass">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">SafeBypass</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://shortlink-by-yakk.edgeone.dev/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://cdn.phototourl.com/anon/2026-11-28-642bcaf4-3442-40ca-919f-7ea4d45604b4.png"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="ShortLink">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">ShortLink</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://yakk-downloader.edgeone.dev/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://clooud.my.id/uploder/uploads/AySSQp.png?utm_source=chatgpt.com"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Yakk Downloader">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Downloader</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://deploy-yakk.vercel.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://ugc.production.linktr.ee/2d01297f-105f-4db5-88d1-912f249348fd_1000591077.jpeg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Deployer">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Deployer</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://get-code-html-yakk.netlify.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://plain-apac-prod-public.komododecks.com/202611/11/ItFCgmKVKdwSeM053zGN/image.jpg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Get Code HTML">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Get Code html</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://snaphtml-yakk.netlify.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://plain-apac-prod-public.komododecks.com/202611/11/zpF537EnyL6fkQ6DZh7n/image.jpg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="SnapHTML">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">SnapHTML</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://preview-kode-html-yakk.netlify.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://plain-apac-prod-public.komododecks.com/202611/11/t6zISmDg41tgWFsW8pOf/image.jpg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Preview HTML">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Preview HTML</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- DAFTAR PROJECT: GENERATOR -->
+            <section class="mb-9">
+                <div class="reveal-target flex items-center justify-between mb-3.5 px-0.5">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles text-indigo-500"></i>
+                        <span>Generator</span>
+                    </h2>
+                    <span class="text-xs font-medium text-slate-400 dark:text-slate-500">14 item</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <a href="https://iqc-bubble-chat-yakk"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://ugc.production.linktr.ee/004397e5-0a54-4f5e-b93e-26e0c754eb05_1000591834.png"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Iphone Quoted Chat-IQC">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Iphone Quoted Chat-IQC</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://fake-saldo-ovo-by-yakk.edgeone.dev/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://ugc.production.linktr.ee/8f66553a-3c63-461a-8622-eb24976e47f1_1000594745.png"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Fake Ovo">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Fake Ovo</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://fake-saldo-gopay-by-yakk.edgeone.dev/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://ugc.production.linktr.ee/28819931-b889-4a05-bbc6-95c6f5c1b322_1000583325.jpeg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Fake Gopay">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Fake Gopay</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://fake-saldo-dana-by-yakk.netlify.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://ugc.production.linktr.ee/58d4b00f-297c-4092-937e-05f9b0fa3abc_1000584028.jpeg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Fake Dana">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Fake Dana</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://fake-call-ios-yakk.netlify.app"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://files.catbox.moe/ec689u.jpg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Fake Call IOS">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Fake Call IOS</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://fake-call-android-yakk.netlify.app"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://files.catbox.moe/j9by4n.jpg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Fake Call Android">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Fake Call Android</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://fake-ig-yakk.vercel.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://ugc.production.linktr.ee/d68bc3d5-3b33-4d83-ad57-3c2556053018_1000591577.png"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Fake IG">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Fake IG</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://post-ig-generator-yakk.netlify.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://files.catbox.moe/gusqsb.jpg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Fake Reels IG">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Fake Reels IG</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://catatan-ig-yakk.netlify.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://files.catbox.moe/i4hxz1.jpg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Fake Catatan IG">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Fake Catatan IG</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://brat-img-yakk.vercel.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://ugc.production.linktr.ee/85b30886-83e5-4b80-a10d-aad299bd4c44_1000593199.png"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Brat Image">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Brat Image</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://anime-girl-quotes-yakk.netlify.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://files.catbox.moe/uzf37g.jpg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Anime Girl Quote">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Anime Girl Quote</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://anime-boy-quotes-yakk.netlify.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://files.catbox.moe/3kyl2p.jpg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Anime Boy Quote">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Anime Boy Quote</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://quote-canvas-yakk.vercel.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://ugc.production.linktr.ee/8607f2bb-d3a3-44b8-876c-790f4768d60a_1000596259.jpeg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Quote Canvas">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Quote Canvas</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://cek-zodiak-yakk.netlify.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://ugc.production.linktr.ee/5dcebea6-4e4c-4ac9-b893-fd05abc59b01_1000584556.jpeg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Cek Zodiak">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Cek Zodiak</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                </div>
+            </section>
+
+            <!-- DAFTAR PROJECT: MINI GAMES -->
+            <section class="mb-12">
+                <div class="reveal-target flex items-center justify-between mb-3.5 px-0.5">
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-2">
+                        <i class="fa-solid fa-gamepad text-indigo-500"></i>
+                        <span>Mini Games</span>
+                    </h2>
+                    <span class="text-xs font-medium text-slate-400 dark:text-slate-500">4 item</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <a href="https://car-dodge-yakk.netlify.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://ugc.production.linktr.ee/6cc2c92d-b4c9-4eed-a4d2-dbfcd28c3362_1000584558.jpeg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Game Mobil Menghindar">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Game Mobil Menghindar</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://tic-tac-toe-yakk.netlify.app/"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://ugc.production.linktr.ee/0c39c266-f8f4-4949-a4b6-dada406685ac_1000584559.jpeg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Game Tic Tac Toe">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Game Tic Tac Toe</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://snake-game-yakk.netlify.app"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://plain-apac-prod-public.komododecks.com/202611/11/EQYK4n8gaFTCl5wpdMAH/image.jpg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Game Ular">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Game Ular</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                    <a href="https://chess-yakk.netlify.app"
+                        class="group bg-white dark:bg-slate-800/90 rounded-xl p-3.5 flex items-center gap-3.5 border border-slate-200 dark:border-slate-700/80 shadow-sm hover:border-indigo-300 dark:hover:border-indigo-500/60 hover:shadow-md hover:-translate-y-0.5 transition-all duration-150">
+                        <img src="https://plain-apac-prod-public.komododecks.com/202611/11/VoMnF3fMnfKrSGuMkp84/image.jpg"
+                            class="icon-img border border-slate-100 dark:border-slate-700" alt="Game Chess">
+                        <span class="font-medium text-sm text-slate-800 dark:text-slate-100 truncate flex-1 min-w-0">Game Chess</span>
+                        <i class="fa-solid fa-chevron-right text-xs text-slate-300 dark:text-slate-600 group-hover:text-indigo-500 group-hover:translate-x-0.5 transition-all shrink-0"></i>
+                    </a>
+                </div>
+            </section>
+
+            <footer class="reveal-target text-center text-slate-500 dark:text-slate-400 text-xs pt-4 border-t border-slate-200/70 dark:border-slate-800">
+                <p>&copy; 2026 By Yakk | Semua Hak Dilindungi</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- SCRIPT TEMA & LAGU -->
+    <script>
+        // === GANTI TEMA ===
+        const tombolTema = document.getElementById('tombolTema');
+        const menuTema = document.getElementById('menuTema');
+        const temaTerang = document.getElementById('temaTerang');
+        const temaGelap = document.getElementById('temaGelap');
+        const temaSistem = document.getElementById('temaSistem');
+        const html = document.documentElement;
+
+        tombolTema.addEventListener('click', (e) => {
+            e.stopPropagation();
+            menuTema.classList.toggle('hidden');
+        });
+        document.addEventListener('click', () => menuTema.classList.add('hidden'));
+
+        function setTema(mode) {
+            try {
+                localStorage.setItem('temaPilihan', mode);
+            } catch (_) { }
+
+            const temaBerubah = (mode === 'gelap' && !html.classList.contains('dark')) ||
+                (mode === 'terang' && html.classList.contains('dark')) ||
+                (mode === 'sistem' && (
+                    window.matchMedia('(prefers-color-scheme: dark)').matches !== html.classList.contains('dark')
+                ));
+
+            if (temaBerubah && tombolTema) {
+                tombolTema.classList.add('theme-spin');
+                window.setTimeout(() => tombolTema.classList.remove('theme-spin'), 360);
+            }
+
+            if (mode === 'gelap') html.classList.add('dark');
+            else if (mode === 'terang') html.classList.remove('dark');
+            else if (mode === 'sistem') {
+                window.matchMedia('(prefers-color-scheme: dark)').matches ? html.classList.add('dark') : html.classList.remove('dark');
+            }
+            menuTema.classList.add('hidden');
+        }
+        temaTerang.onclick = () => setTema('terang');
+        temaGelap.onclick = () => setTema('gelap');
+        temaSistem.onclick = () => setTema('sistem');
+
+        // Muat tema tersimpan
+        let simpanan = null;
+        try {
+            simpanan = localStorage.getItem('temaPilihan');
+        } catch (_) { }
+        simpanan ? setTema(simpanan) : setTema('sistem');
+
+        // === PEMUTAR LAGU ===
+        const daftarLagu = document.getElementById('daftarLagu');
+        const pemutarLagu = document.getElementById('pemutarLagu');
+        const sumberLagu = document.getElementById('sumberLagu');
+        const judulLagu = document.getElementById('judulLagu');
+
+        daftarLagu.addEventListener('change', function () {
+            const terpilih = this.options[this.selectedIndex];
+            sumberLagu.src = terpilih.value;
+            judulLagu.textContent = 'Sedang Diputar: ' + terpilih.dataset.judul;
+            pemutarLagu.load();
+        });
+
+        // === ANIMASI SCROLL REVEAL ===
+        const elemenAnimasi = document.querySelectorAll(
+            '#isiWebsite .reveal-target, #isiWebsite .grid a'
+        );
+
+        elemenAnimasi.forEach((elemen, index) => {
+            elemen.classList.add('scroll-reveal');
+            if (elemen.matches('.grid a')) {
+                elemen.style.transitionDelay = `${(index % 4) * 50}ms`;
+            }
+        });
+
+        if ('IntersectionObserver' in window) {
+            const pengamatScroll = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    entry.target.classList.toggle('reveal-active', entry.isIntersecting);
+                });
+            }, {
+                threshold: 0.06,
+                rootMargin: '0px 0px -20px 0px'
+            });
+
+            elemenAnimasi.forEach(elemen => pengamatScroll.observe(elemen));
+        } else {
+            elemenAnimasi.forEach(elemen => elemen.classList.add('reveal-active'));
+        }
+    </script>
+
+    <script>
+        // === ANIMASI TEKS & ROUTER ===
+        document.addEventListener('DOMContentLoaded', () => {
+            // reCAPTCHA v2 tidak mendukung file:// maupun domain lokal yang belum terdaftar;
+            // langsung buka website saat dijalankan secara lokal, atau tampilkan fallback bila gagal dimuat.
+            const isLocalPreview = window.location.protocol === 'file:' ||
+                ['localhost', '127.0.0.1', '[::1]', ''].includes(window.location.hostname);
+            if (isLocalPreview) {
+                window.berhasilRecaptcha('local-preview');
+            } else {
+                window.setTimeout(() => {
+                    if (!window.__yakkVerified && typeof window.grecaptcha === 'undefined') {
+                        window.gagalRecaptcha();
+                    }
+                }, 4000);
+            }
+
+            const judul = document.querySelector('#isiWebsite h1');
+            const deskripsi = document.querySelector('#isiWebsite main section p');
+            if (judul) judul.classList.add('text-animated');
+            if (deskripsi) deskripsi.classList.add('text-animated', 'text-animated-delay');
+
+            // === PAGE TRANSITION + PAKSA SEMUA LINK DI TAB YANG SAMA ===
+            document.querySelectorAll('a[target]').forEach(a => a.removeAttribute('target'));
+
+            const layer = document.getElementById('pageTransition');
+            window.addEventListener('pageshow', () => {
+                if (layer) layer.classList.remove('active');
+            });
+            document.addEventListener('click', (event) => {
+                const link = event.target.closest('a[href]');
+                if (!link) return;
+
+                // Kartu generator ditangani router internal agar tidak reload dan kembali ke CAPTCHA.
+                if (link.closest('#isiWebsite .grid')) return;
+
+                if (event.defaultPrevented || event.button !== 0 ||
+                    event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+                    link.hasAttribute('download')) return;
+
+                const tujuan = new URL(link.href, window.location.href);
+                if (!['http:', 'https:'].includes(tujuan.protocol)) return;
+                if (tujuan.origin === window.location.origin &&
+                    tujuan.pathname === window.location.pathname &&
+                    tujuan.search === window.location.search &&
+                    tujuan.hash) return;
+                if (tujuan.href === window.location.href) return;
+
+                event.preventDefault();
+                link.removeAttribute('target');
+                layer.classList.add('active');
+                window.setTimeout(() => {
+                    window.location.assign(tujuan.href);
+                }, 360);
+            }, true);
+        });
+
+        // === NAVIGASI KARTU DI DALAM WEBSITE (TANPA PINDAH TAB) ===
+        const generatorView = document.getElementById('generatorView');
+        const generatorFrame = document.getElementById('generatorFrame');
+        const generatorTitle = document.getElementById('generatorTitle');
+        const backToMenu = document.getElementById('backToMenu');
+
+        function openGenerator(destination, title, push = true) {
+            let target;
+            try {
+                target = new URL(destination, window.location.href);
+                if (!['http:', 'https:'].includes(target.protocol)) return;
+            } catch (_) {
+                return;
+            }
+
+            generatorTitle.textContent = title || target.hostname;
+            if (push) {
+                const route = window.location.pathname + '?open=' + encodeURIComponent(target.href) +
+                    '&title=' + encodeURIComponent(title || target.hostname);
+                try {
+                    history.pushState({
+                        generator: true,
+                        destination: target.href,
+                        title: title || target.hostname
+                    }, '', route);
+                } catch (_) { }
+            }
+
+            generatorView.classList.add('active');
+            generatorView.setAttribute('aria-hidden', 'false');
+            requestAnimationFrame(() => generatorView.classList.add('visible'));
+
+            if (generatorFrame.dataset.destination !== target.href) {
+                generatorFrame.dataset.destination = target.href;
+                generatorFrame.src = target.href;
+            }
+        }
+
+        function returnToMenu(push = true) {
+            generatorView.classList.remove('visible');
+            generatorView.setAttribute('aria-hidden', 'true');
+            if (push) {
+                try {
+                    history.pushState({ home: true }, '', window.location.pathname);
+                } catch (_) { }
+            }
+            setTimeout(() => {
+                if (!generatorView.classList.contains('visible')) {
+                    generatorView.classList.remove('active');
+                    generatorFrame.removeAttribute('src');
+                    delete generatorFrame.dataset.destination;
+                }
+            }, 240);
+        }
+
+        document.querySelectorAll('#isiWebsite .grid a[href]').forEach(link => {
+            link.removeAttribute('target');
+            link.addEventListener('click', event => {
+                if (event.defaultPrevented || event.button !== 0 ||
+                    event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+                    link.hasAttribute('download')) return;
+
+                event.preventDefault();
+                openGenerator(link.href, link.innerText.trim() || 'Halaman');
+            });
+        });
+
+        backToMenu.addEventListener('click', () => returnToMenu(true));
+
+        window.addEventListener('popstate', event => {
+            if (event.state && event.state.generator && event.state.destination) {
+                openGenerator(event.state.destination, event.state.title, false);
+                return;
+            }
+
+            const params = new URLSearchParams(window.location.search);
+            const destination = params.get('open');
+            if (destination) {
+                openGenerator(destination, params.get('title') || 'Halaman', false);
+            } else {
+                returnToMenu(false);
+            }
+        });
+
+        // Memulihkan halaman yang sedang dibuka setelah refresh.
+        const initialParams = new URLSearchParams(window.location.search);
+        const initialDestination = initialParams.get('open');
+        if (initialDestination) {
+            openGenerator(initialDestination, initialParams.get('title') || 'Halaman', false);
+        }
+    </script>
+</body>
+
+</html>
